@@ -1,0 +1,35 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>QuickConnect</h1>
+    <p>Simple real-time chat (Firestore)</p>
+  </header>
+
+  <main class="chat-container">
+    <div class="messages" *ngIf="messages$ | async as messages">
+      <div
+        *ngFor="let msg of messages"
+        class="message"
+        [class.outgoing]="msg.senderId === currentUserId"
+        [class.incoming]="msg.senderId !== currentUserId"
+      >
+        <div class="sender">
+          {{ msg.senderId === currentUserId ? 'You' : 'Other' }}
+        </div>
+        <div class="text">{{ msg.text }}</div>
+        <div class="time">
+          {{ msg.timestamp | date:'shortTime' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <input
+        type="text"
+        [(ngModel)]="newMessage"
+        (keyup.enter)="send()"
+        placeholder="Type a message..."
+      />
+      <button (click)="send()">Send</button>
+    </div>
+  </main>
+</div>
